@@ -6,6 +6,7 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { getCity } from '../../lib/cityData';
 import { CityLanding } from './CityLanding';
+import { NotFound } from './NotFound';
 
 const PROVINCE_FAQ_FR: Record<string, { q: string; a: string }[]> = {
   QC: [
@@ -89,7 +90,12 @@ const TRUST_EN = ['💼 Setup $149 — free for the first 10 clients', '🔒 Can
 export function RegionalLanding() {
   const { slug } = useParams<{ slug: string }>();
   const city = getCity(slug ?? '');
-  return city ? <CityLanding city={city} /> : <ProvinceLanding slug={slug} />;
+  if (city) return <CityLanding city={city} />;
+  const region = getActiveRegions().find((r) => r.seoSlug === slug);
+  // Slug inconnu : vraie page 404, pas de repli silencieux sur le Québec
+  // (sinon, chaque URL /ca/nimporte-quoi renvoie 200 avec le même contenu).
+  if (!region) return <NotFound />;
+  return <ProvinceLanding slug={slug} />;
 }
 
 function ProvinceLanding({ slug }: { slug?: string }) {

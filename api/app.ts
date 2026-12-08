@@ -1773,7 +1773,6 @@ app.get('/sitemap.xml', (_req, res) => {
     { path: '/confiance', priority: '0.7', changefreq: 'monthly' },
     { path: '/calculateur-taxes', priority: '0.9', changefreq: 'monthly' },
     { path: '/ressources', priority: '0.8', changefreq: 'weekly' },
-    { path: '/login', priority: '0.6', changefreq: 'monthly' },
     { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
     { path: '/legal', priority: '0.3', changefreq: 'yearly' },
     { path: '/cookies', priority: '0.3', changefreq: 'yearly' },

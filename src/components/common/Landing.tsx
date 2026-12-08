@@ -18,7 +18,10 @@ import {
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { Reveal } from '../ui/Reveal';
+import { TiltCard } from '../ui/TiltCard';
+import { FloatingOrbs } from '../ui/FloatingOrbs';
 import { useLanguage } from '../../hooks/useLanguage';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import { ServicesCatalogSection } from './ServicesCatalogSection';
 import { PricingGrid } from './PricingGrid';
 import { SiteHeader } from './SiteHeader';
@@ -35,6 +38,37 @@ export function Landing() {
   const navigate = useNavigate();
   const { lang, toggleLanguage, t } = useLanguage();
   const { isInstallable, install } = usePwaInstall();
+
+  // Métas de l'accueil (sinon, elles resteraient celles de la page précédente).
+  usePageMeta({
+    title: 'ComptaFlow — Tenue de livres 100 % en ligne dès 149,99 $/mois | Partout au Canada',
+    description:
+      'ComptaFlow : tenue de livres et impôts 100 % en ligne, partout au Canada. Forfaits mensuels dès 149,99 $/mois, service à l’heure à 35 $/h, rapports TPS/TVQ/TVH et paie. Ouverture de dossier : 149 $, offerte aux 10 premiers clients. Paiement Interac. Données hébergées au Canada (PIPEDA, Loi 25).',
+    lang: lang === 'fr' ? 'fr' : 'en',
+    canonical: 'https://compta-flow.net/',
+  });
+
+  // FAQ en données structurées, dans la langue affichée : le bloc statique
+  // de index.html restait en français même quand la page était en anglais.
+  useEffect(() => {
+    const mainEntity = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ({
+      '@type': 'Question',
+      name: t(`faq.q${i}`),
+      acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${i}`) },
+    }));
+    const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity };
+    let el = document.getElementById('faq-jsonld') as HTMLScriptElement | null;
+    if (!el) {
+      el = document.createElement('script');
+      el.id = 'faq-jsonld';
+      el.type = 'application/ld+json';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(schema);
+    return () => {
+      document.getElementById('faq-jsonld')?.remove();
+    };
+  }, [lang, t]);
 
   // Lot A12 : le parcours principal est la fiche ; le portail passe par « Connexion Client » de l'en-tête.
   const goToIntake = () => {
@@ -92,6 +126,7 @@ export function Landing() {
 
       {/* Hero Section */}
       <header className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <FloatingOrbs />
         <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-2 items-center opacity-30">
           <div className="w-[1px] h-32 bg-gradient-to-b from-transparent to-gold" />
           <span className="rotate-180 [writing-mode:vertical-lr] text-[10px] tracking-[0.6em] uppercase font-bold text-slate-500">
@@ -146,8 +181,9 @@ export function Landing() {
               {/* Outer decorative ambient glow */}
               <div aria-hidden="true" className="absolute -inset-4 bg-gradient-to-r from-gold/15 to-indigo-500/10 rounded-[32px] blur-3xl opacity-60 pointer-events-none" />
 
-              {/* Main Mock Portal Card */}
-              <div className="p-5 sm:p-8 rounded-[28px] glass-card premium-border-gold relative overflow-hidden group select-none">
+              {/* Main Mock Portal Card : inclinaison 3D douce sous la souris */}
+              <TiltCard maxTilt={5} glare testId="hero-portal-3d">
+              <div className="p-5 sm:p-8 rounded-[28px] glass-card premium-border-gold relative overflow-hidden group select-none [transform-style:preserve-3d]">
                 {/* Corner Accents */}
                 <div aria-hidden="true" className="absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-gold/40 rounded-tl-[28px]" />
                 <div aria-hidden="true" className="absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-gold/40 rounded-br-[28px]" />
@@ -255,6 +291,7 @@ export function Landing() {
                   <span>{lang === 'en' ? 'PIPEDA & Law 25 compliant' : 'Conforme à la Loi 25 et à la LPRPDE'}</span>
                 </div>
               </div>
+              </TiltCard>
             </motion.div>
           </div>
 
@@ -291,7 +328,7 @@ export function Landing() {
         <div className="bg-gold text-noir rounded-2xl px-6 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center shadow-[0_16px_48px_rgba(212,175,55,0.25)]">
           <span className="text-sm font-bold">
             {lang === 'fr'
-              ? 'Fin d’année 2026 : faites fermer vos livres avant le 31 décembre — rattrapage dès 75 $/mois, feuillets T4 et RL-1 offerts la 1re année aux clients tenue de livres.'
+              ? 'Fin d’année 2026 : faites fermer vos livres avant le 31 décembre, rattrapage dès 75 $/mois, feuillets T4 et RL-1 offerts la 1re année aux clients tenue de livres.'
               : 'Year-end 2026: get your books closed before December 31 — catch-up from $75/month, T4 & RL-1 slips included in year 1 for bookkeeping clients.'}
           </span>
           <button onClick={() => navigate('/estimate')} className="text-sm font-black underline underline-offset-4 hover:opacity-70 transition-opacity px-1 py-2 focus-ring">

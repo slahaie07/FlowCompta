@@ -1,4 +1,5 @@
 import { Facebook, Linkedin, MessageSquareText } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { CONFIG } from '../../lib/config';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -42,10 +43,10 @@ export function SiteFooter() {
             <div className="space-y-4">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{lang === 'fr' ? 'Services' : 'Services'}</h3>
               <ul className="space-y-1 text-sm text-silver/85 font-light">
-                <li><a href="/tarifs" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Tarifs et forfaits' : 'Pricing & packages'}</a></li>
-                <li><a href="/estimate" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Estimation gratuite' : 'Free estimate'}</a></li>
-                <li><a href="/calculateur-taxes" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Calculateur de taxes' : 'Tax calculator'}</a></li>
-                <li><a href="/ressources" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Ressources et guides' : 'Resources & guides'}</a></li>
+                <li><Link to="/tarifs" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Tarifs et forfaits' : 'Pricing & packages'}</Link></li>
+                <li><Link to="/estimate" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Estimation gratuite' : 'Free estimate'}</Link></li>
+                <li><Link to="/calculateur-taxes" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Calculateur de taxes' : 'Tax calculator'}</Link></li>
+                <li><Link to="/ressources" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Ressources et guides' : 'Resources & guides'}</Link></li>
               </ul>
             </div>
             <div className="space-y-4">
@@ -53,17 +54,16 @@ export function SiteFooter() {
               <ul className="space-y-1 text-sm text-silver/85 font-light">
                 <li><a href={CONFIG.APP.INTAKE_FORM_URL} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Fiche nouveau client (2 min)' : 'New client form (2 min)'}</a></li>
                 <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwVqeQNjcgGwNtcmjoKzNE2jPdYsvCGAP2B8Bw_MHiSkUUug/viewform" target="_blank" rel="noreferrer" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Pré-inscription impôts 2027' : '2027 tax season pre-registration'}</a></li>
-                <li><a href="/confiance" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Confiance et sécurité' : 'Trust & security'}</a></li>
-                <li><a href="/login" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Connexion client' : 'Client login'}</a></li>
+                <li><Link to="/confiance" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Confiance et sécurité' : 'Trust & security'}</Link></li>
+                <li><Link to="/login" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{lang === 'fr' ? 'Connexion client' : 'Client login'}</Link></li>
               </ul>
             </div>
             <div className="space-y-4">
               <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{lang === 'fr' ? 'Légal' : 'Legal'}</h3>
               <ul className="space-y-1 text-sm text-silver/85 font-light">
-                <li><a href="/privacy" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{t('footer.privacy')}</a></li>
-                <li><a href="/legal" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{t('footer.terms')}</a></li>
-                <li><a href="/legal" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{t('footer.legal')}</a></li>
-                <li><a href="/cookies" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">Cookies</a></li>
+                <li><Link to="/privacy" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{t('footer.privacy')}</Link></li>
+                <li><Link to="/legal" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">{t('footer.legal')}</Link></li>
+                <li><Link to="/cookies" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">Cookies</Link></li>
               </ul>
             </div>
           </div>

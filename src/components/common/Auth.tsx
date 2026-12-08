@@ -443,7 +443,7 @@ export function Auth({ onAuthentication, mockLogin }: AuthProps) {
 
       {!isVaultUnlocked && (
         <div className="absolute bottom-8 text-center w-full z-10 px-6 pointer-events-none">
-           <p className="text-xs text-slate-600 uppercase tracking-[0.4em] font-bold">{t('auth.footer')}</p>
+           <p className="text-xs text-slate-400 uppercase tracking-[0.4em] font-bold">{t('auth.footer')}</p>
         </div>
       )}
     </div>

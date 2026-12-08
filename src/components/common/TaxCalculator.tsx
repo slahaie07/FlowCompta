@@ -112,6 +112,10 @@ export function TaxCalculator() {
   const region = CANADIAN_REGIONS[selectedProvince];
   const rateNote = getRateNote(selectedProvince);
 
+  // Saisie invalide : texte non vide qui ne donne aucun montant (ex. « 0 »).
+  // Le champ vide, lui, n'est pas une erreur : il attend simplement un montant.
+  const amountInvalid = amountInput.trim() !== '' && parseAmount(amountInput) === 0;
+
   const handleClear = () => {
     setAmountInput('');
     inputRef.current?.focus();
@@ -204,7 +208,7 @@ Guidance tool — https://compta-flow.net/calculateur-taxes`;
 
             {/* Input Amount */}
             <div className="space-y-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400">
+              <label htmlFor="tax-amount" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
                 {mode === 'gross'
                   ? isFr
                     ? 'Montant total (taxes incluses)'
@@ -216,16 +220,26 @@ Guidance tool — https://compta-flow.net/calculateur-taxes`;
               <div className="relative">
                 <input
                   ref={inputRef}
+                  id="tax-amount"
                   type="text"
                   inputMode="decimal"
                   autoComplete="off"
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value.replace(/[^0-9.,]/g, ''))}
+                  aria-invalid={amountInvalid}
+                  aria-describedby={amountInvalid ? 'tax-amount-error' : undefined}
                   className="w-full bg-black/50 border border-gold/25 focus:border-gold rounded-xl py-4 px-5 pr-12 text-3xl font-mono focus:outline-none focus:ring-1 focus:ring-gold text-ivoire transition-all"
                   placeholder="0"
                 />
                 <span className="absolute right-5 top-1/2 -translate-y-1/2 font-mono text-xl text-gold">$</span>
               </div>
+              {amountInvalid && (
+                <p id="tax-amount-error" role="alert" className="text-xs text-red-400">
+                  {isFr
+                    ? 'Entrez un montant supérieur à 0, par exemple 100.'
+                    : 'Enter an amount greater than 0, for example 100.'}
+                </p>
+              )}
               {/* Quick amounts + clear */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
@@ -252,10 +266,11 @@ Guidance tool — https://compta-flow.net/calculateur-taxes`;
 
             {/* Province Selection */}
             <div className="space-y-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400">
+              <label htmlFor="tax-province" className="block text-xs font-mono uppercase tracking-wider text-slate-400">
                 {isFr ? 'Province ou territoire' : 'Province or territory'}
               </label>
               <select
+                id="tax-province"
                 value={selectedProvince}
                 onChange={(e) => setSelectedProvince(e.target.value as ProvinceCode)}
                 className="w-full bg-black/50 border border-gold/25 focus:border-gold rounded-xl py-3.5 px-4 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-gold text-ivoire transition-all appearance-none cursor-pointer"
@@ -279,7 +294,7 @@ Guidance tool — https://compta-flow.net/calculateur-taxes`;
           </div>
 
           {/* Results Side */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-6" aria-live="polite">
             <div className="p-8 rounded-2xl border border-gold/15 bg-gold/[0.02] backdrop-blur-md space-y-8 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-full blur-2xl" />
 

@@ -22,6 +22,7 @@ export function NotFound() {
       ? 'Cette page n’existe pas. Retournez à l’accueil ou ouvrez votre dossier client en deux minutes.'
       : 'This page does not exist. Head back home or open your client file in two minutes.',
     lang: isFr ? 'fr' : 'en',
+    robots: 'noindex, nofollow',
   });
 
   return (

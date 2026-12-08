@@ -145,7 +145,7 @@ export function Onboarding({ initialEmail, initialDisplayName = '', onComplete }
                 >
                   {step > i + 1 ? <CheckCircle size={14} /> : i + 1}
                 </div>
-                <span className={`text-xs uppercase tracking-widest font-bold ${step >= i + 1 ? 'text-gold' : 'text-slate-600'}`}>
+                <span className={`text-xs uppercase tracking-widest font-bold ${step >= i + 1 ? 'text-gold' : 'text-slate-400'}`}>
                   {label}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export function Onboarding({ initialEmail, initialDisplayName = '', onComplete }
 
                 <div className="max-w-2xl mx-auto space-y-12">
                   <div className="space-y-6">
-                    <p className="text-xs uppercase font-bold text-slate-600 tracking-[0.4em]">{tr('onboarding.langLabel')}</p>
+                    <p className="text-xs uppercase font-bold text-slate-400 tracking-[0.4em]">{tr('onboarding.langLabel')}</p>
                     <div className="flex justify-center gap-4">
                       {[
                         { id: 'fr', label: 'Français' },

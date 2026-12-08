@@ -41,9 +41,6 @@ const SuccessScreen = lazy(() =>
 );
 const PortalDashboard = lazy(() => import('./portals'));
 const Privacy = lazy(() => import('./components/common/Privacy').then((m) => ({ default: m.Privacy })));
-const Showcase = lazy(() =>
-  import('./components/common/Showcase').then((m) => ({ default: m.Showcase }))
-);
 const Legal = lazy(() => import('./components/common/Legal').then((m) => ({ default: m.Legal })));
 const Cookies = lazy(() => import('./components/common/Cookies').then((m) => ({ default: m.Cookies })));
 const RegionalLanding = lazy(() =>
@@ -368,7 +365,9 @@ function AppContent() {
       <Route path="/confiance" element={<ConfiancePage />} />
       <Route path="/calculateur-taxes" element={<TaxCalculator />} />
       <Route path="/tax-calculator" element={<Navigate to="/calculateur-taxes" replace />} />
-      <Route path="/showcase" element={<Showcase />} />
+      {/* /showcase : page retirée, son iframe pointait vers /showcase.html,
+          un fichier supprimé du chantier (plus aucun contenu à montrer). */}
+      <Route path="/showcase" element={<Navigate to="/" replace />} />
 
       <Route path="/auth/callback" element={<AuthCallback />} />
 

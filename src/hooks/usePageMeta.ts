@@ -11,6 +11,8 @@ interface PageMeta {
   keywords?: string;
   geoRegion?: string;
   geoPlacename?: string;
+  /** Ex. "noindex, nofollow" pour la page 404. */
+  robots?: string;
 }
 
 /** Sets a meta tag's content and returns the previous content (or null if the tag didn't exist), for cleanup restoration. */
@@ -83,6 +85,7 @@ export function usePageMeta(meta: PageMeta) {
     if (meta.lang) document.documentElement.lang = meta.lang;
 
     const prevDescription = setMetaTag('description', meta.description);
+    const prevRobots = meta.robots ? setMetaTag('robots', meta.robots) : null;
     const prevKeywords = meta.keywords ? setMetaTag('keywords', meta.keywords) : null;
     const prevGeoRegion = meta.geoRegion ? setMetaTag('geo.region', meta.geoRegion) : null;
     const prevGeoPlacename = meta.geoPlacename ? setMetaTag('geo.placename', meta.geoPlacename) : null;
@@ -93,12 +96,15 @@ export function usePageMeta(meta: PageMeta) {
     let prevOgUrl: string | null = null;
     let prevCanonical: string | null = null;
     let prevHreflangFr: string | null = null;
-    let prevHreflangEn: string | null = null;
+    let prevHreflangDefault: string | null = null;
     if (meta.canonical) {
       prevOgUrl = setMetaTag('og:url', meta.canonical, 'property');
       prevCanonical = setLinkTag('canonical', meta.canonical);
+      // Une seule URL sert les deux langues (basculée côté client) : on ne
+      // déclare que fr-CA (langue par défaut du site) et x-default. Déclarer
+      // aussi en-CA vers la même URL serait contradictoire pour Google.
       prevHreflangFr = setHreflangTag('fr-CA', meta.canonical);
-      prevHreflangEn = setHreflangTag('en-CA', meta.canonical);
+      prevHreflangDefault = setHreflangTag('x-default', meta.canonical);
     }
 
     const prevTwitterTitle = setMetaTag('twitter:title', meta.ogTitle ?? meta.title, 'name');
@@ -108,6 +114,7 @@ export function usePageMeta(meta: PageMeta) {
       document.title = prevTitle;
       document.documentElement.lang = prevLang;
       restoreMetaTag('description', prevDescription);
+      if (meta.robots) restoreMetaTag('robots', prevRobots);
       if (meta.keywords) restoreMetaTag('keywords', prevKeywords);
       if (meta.geoRegion) restoreMetaTag('geo.region', prevGeoRegion);
       if (meta.geoPlacename) restoreMetaTag('geo.placename', prevGeoPlacename);
@@ -118,10 +125,10 @@ export function usePageMeta(meta: PageMeta) {
         restoreMetaTag('og:url', prevOgUrl, 'property');
         restoreLinkTag('canonical', prevCanonical);
         restoreHreflangTag('fr-CA', prevHreflangFr);
-        restoreHreflangTag('en-CA', prevHreflangEn);
+        restoreHreflangTag('x-default', prevHreflangDefault);
       }
       restoreMetaTag('twitter:title', prevTwitterTitle, 'name');
       restoreMetaTag('twitter:description', prevTwitterDescription, 'name');
     };
-  }, [meta.title, meta.description, meta.lang, meta.canonical, meta.keywords, meta.geoRegion, meta.geoPlacename, meta.ogTitle, meta.ogDescription, meta.ogImage]);
+  }, [meta.title, meta.description, meta.lang, meta.canonical, meta.keywords, meta.geoRegion, meta.geoPlacename, meta.ogTitle, meta.ogDescription, meta.ogImage, meta.robots]);
 }

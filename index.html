@@ -20,6 +20,7 @@
     <meta name="geo.placename" content="Canada" />
     <meta name="language" content="French" />
     <link rel="canonical" href="https://compta-flow.net/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://compta-flow.net/" />
     <link rel="alternate" hreflang="x-default" href="https://compta-flow.net/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A0A0A' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Georgia' fill='%23D4AF37' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E" />
 
@@ -59,9 +60,9 @@
           "url": "https://compta-flow.net",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://compta-flow.net/og-comptaflow.png",
-            "width": 1600,
-            "height": 510
+            "url": "https://compta-flow.net/icon-512.jpg",
+            "width": 512,
+            "height": 512
           },
           "description": "Plateforme comptable premium pour entrepreneurs au Canada : tenue de livres, déclarations fiscales, paie et portail client sécurisé.",
           "email": "contact@compta-flow.net",
@@ -150,95 +151,8 @@
     }
     </script>
 
-    <!-- FAQPage schema — rich snippets Google -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Comment fonctionne le tarif horaire ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pour les mandats ponctuels ou les remplacements, nous facturons 35 $ de l'heure. Un devis vous est fourni avant tout travail."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quel forfait mensuel me convient ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Micro-entreprise (149,99 $/mois, livrables trimestriels) pour peu de transactions sans employés ; Petite entreprise (249,99 $ – 599,99 $/mois) pour un volume moyen ; PME avec paie (599,99 $ – 999,99 $+/mois) pour les dossiers plus exigeants."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Mes documents sont-ils en sécurité ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui. Vos fichiers sont transmis chiffrés (TLS) et stockés dans une base de données hébergée au Canada, accessible uniquement par vous et votre préparateur comptable. Conformité PIPEDA et Loi 25."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Les prix affichés incluent-ils les taxes ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. Les tarifs sont hors taxes (TPS, TVH, TVQ, TVP, etc. selon votre province). Un devis détaillé vous est remis avant confirmation du mandat."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Combien coûte l'ouverture d'un dossier ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "L'ouverture de dossier coûte 149 $, offerte aux 10 premiers clients. L'accès au portail est inclus ; vous ne payez ensuite que pour les travaux effectués."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels sont vos délais de réponse et de production ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nous répondons par écrit sous 4 h ouvrables. Ensuite, vos livrables suivent le rythme de votre forfait : sommaire et conciliations chaque mois pour les forfaits mensuels, chaque trimestre pour le forfait Micro. Les rapports de taxes sont produits avant chaque échéance gouvernementale."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels documents dois-je vous fournir ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pour démarrer : vos relevés bancaires et de cartes, vos factures de ventes et d'achats. Ensuite, vous déposez vos pièces chaque mois dans votre dossier d'échange sécurisé — par photo, courriel ou téléversement. On vous dit exactement ce qui manque, par écrit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Je change de teneur de livres, comment ça se passe ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Simplement : vous remplissez la fiche nouveau client, on récupère vos soldes d'ouverture et vos derniers rapports, puis on repart vos livres à jour. Aucun contrat à long terme ne vous retient : nos mandats se résilient avec un préavis écrit de 30 jours."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "J'ai des mois de retard dans mes livres, pouvez-vous m'aider ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Oui, le rattrapage fait partie de nos services courants. On commence par un état des lieux écrit, puis une soumission fixe selon le nombre de mois à reprendre — vous savez le prix total avant qu'on commence."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels logiciels utilisez-vous ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sage 50 pour la tenue de livres, Excel pour les suivis et rapports sur mesure, et ProFile pour la préparation des déclarations de revenus. Vos données restent hébergées au Canada."
-          }
-        }
-      ]
-    }
-    </script>
+    <!-- FAQPage : injecté dynamiquement par la page d’accueil (Landing) dans la langue affichée, pour que les données structurées correspondent au contenu visible. -->
+
 
     <!-- GA4 : à brancher quand un identifiant de mesure existera (chargeur retiré, vague B). -->
 

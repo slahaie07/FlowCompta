@@ -274,7 +274,7 @@ export function BlogArticlePage() {
     description: excerpt,
     lang: isFr ? 'fr' : 'en',
     canonical: article ? `${SITE.url}/ressources/${article.slug}` : `${SITE.url}/ressources`,
-    keywords: article ? article.keywordsFr.join(', ') : undefined,
+    keywords: article ? (isFr ? article.keywordsFr.join(', ') : undefined) : undefined,
   });
 
   if (!article) return null;

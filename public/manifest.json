@@ -17,8 +17,8 @@
     }
   ],
   "start_url": "./",
-  "background_color": "#0d0d0d",
-  "theme_color": "#d4af37",
+  "background_color": "#04070A",
+  "theme_color": "#04070A",
   "display": "standalone",
   "orientation": "portrait-primary",
   "categories": ["finance", "business"]

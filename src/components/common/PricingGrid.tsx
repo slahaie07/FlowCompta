@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Sparkles, LogIn, Printer, Clock3 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { TiltCard } from '../ui/TiltCard';
 import { useLanguage } from '../../hooks/useLanguage';
 import { CONFIG } from '../../lib/config';
 import { trackEvent } from '../../lib/trackEvent';
@@ -262,12 +263,16 @@ export function PricingGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ y: -6 }}
               viewport={{ once: true }}
-              className={`rounded-3xl p-8 flex flex-col justify-between relative transition-all duration-500 ${
-                tier.popular
-                  ? 'glass-card card-hover premium-border-gold shadow-[0_0_50px_rgba(212,175,55,0.15)] z-10'
-                  : 'glass-card card-hover'
-              }`}
+              className="h-full"
             >
+              <TiltCard maxTilt={4} className="h-full">
+              <div
+                className={`rounded-3xl p-8 flex flex-col justify-between relative transition-all duration-500 h-full ${
+                  tier.popular
+                    ? 'glass-card card-hover premium-border-gold shadow-[0_0_50px_rgba(212,175,55,0.15)] z-10'
+                    : 'glass-card card-hover'
+                }`}
+              >
               {tier.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-gold text-noir text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5 shadow-lg shadow-gold/20">
                   <Sparkles size={10} />
@@ -310,6 +315,8 @@ export function PricingGrid() {
                   {lang === 'en' ? 'Choose this package' : lang === 'ar' ? 'اختر هذه الباقة' : 'Choisir ce forfait'} <ArrowRight size={14} />
                 </Button>
               </div>
+              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

@@ -228,8 +228,79 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .aurora-bg,
-  .animated-gradient-text {
+  .animated-gradient-text,
+  .orb-float-slow,
+  .orb-float-slower,
+  .float-soft {
     animation: none;
+  }
+}
+
+/* Animations 3D légères (CSS pur, sans WebGL) */
+.tilt-perspective {
+  perspective: 1200px;
+}
+
+.tilt-inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+
+.tilt-glare {
+  transform: translateZ(1px);
+}
+
+/* Profondeur en couches : les enfants montent vers l'utilisateur */
+.tilt-lift-1 {
+  transform: translateZ(18px);
+}
+
+.tilt-lift-2 {
+  transform: translateZ(36px);
+}
+
+/* Orbes flottants du hero : dérive lente, sans JavaScript */
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.orb-float-slow {
+  animation: orb-drift 9s ease-in-out infinite;
+}
+
+.orb-float-slower {
+  animation: orb-drift 13s ease-in-out infinite reverse;
+}
+
+/* Flottement doux pour les petits éléments (badge, icônes) */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* Fond fixe coûteux sur mobile : on le laisse défiler sur petit écran
+   et sur pointeur grossier (tactile), pour garder le défilement fluide. */
+@media (max-width: 768px), (pointer: coarse) {
+  body {
+    background-attachment: scroll;
   }
 }
 

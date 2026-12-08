@@ -10,6 +10,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className = '', label, error, icon, id: idProp, ...props }, ref) => {
     const autoId = useId();
     const inputId = idProp || autoId;
+    const errorId = error ? `${inputId}-error` : undefined;
 
     return (
       <div className="w-full space-y-1.5">
@@ -27,6 +28,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={inputId}
+            aria-invalid={Boolean(error)}
+            aria-describedby={errorId}
             className={`
               w-full bg-noir/80 border border-white/10 rounded-2xl px-4 py-3
               ${icon ? 'pl-12' : ''}
@@ -39,7 +42,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
         </div>
-        {error && <p className="text-xs text-red-500 ml-1 mt-1">{error}</p>}
+        {error && <p id={errorId} className="text-xs text-red-500 ml-1 mt-1">{error}</p>}
       </div>
     );
   }
