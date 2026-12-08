@@ -13,11 +13,11 @@ import { createClient } from "@supabase/supabase-js";
 
 // src/agents/personas.ts
 var DEFAULT_PERSONA = {
-  displayName: "\xC9lise Laurent",
+  displayName: "Assistant Compta-Flow",
   titleFr: "Coordinatrice client\xE8le",
   titleEn: "Client care coordinator",
   titleAr: "\u0645\u0646\u0633\u0642\u0629 \u062E\u062F\u0645\u0629 \u0627\u0644\u0639\u0645\u0644\u0627\u0621",
-  initials: "\xC9L",
+  initials: "CF",
   typingMinMs: 1400,
   typingMaxMs: 3200
 };
@@ -25,92 +25,92 @@ var AGENT_PERSONAS = {
   general: DEFAULT_PERSONA,
   portal: DEFAULT_PERSONA,
   tax: {
-    displayName: "Sophie Morin",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Conseill\xE8re fiscale",
     titleEn: "Tax advisor",
     titleAr: "\u0645\u0633\u062A\u0634\u0627\u0631\u0629 \u0636\u0631\u064A\u0628\u064A\u0629",
-    initials: "SM",
+    initials: "CF",
     typingMinMs: 1800,
     typingMaxMs: 4200
   },
   payroll: {
-    displayName: "Marc Tremblay",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Sp\xE9cialiste paie",
     titleEn: "Payroll specialist",
     titleAr: "\u0623\u062E\u0635\u0627\u0626\u064A \u0627\u0644\u0631\u0648\u0627\u062A\u0628",
-    initials: "MT",
+    initials: "CF",
     typingMinMs: 1600,
     typingMaxMs: 3800
   },
   billing: {
-    displayName: "Julie Chen",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Responsable facturation",
     titleEn: "Billing specialist",
     titleAr: "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0641\u0648\u062A\u0631\u0629",
-    initials: "JC",
+    initials: "CF",
     typingMinMs: 1200,
     typingMaxMs: 2800
   },
   bookkeeping: {
-    displayName: "Antoine Gagnon",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Expert tenue de livres",
     titleEn: "Bookkeeping expert",
     titleAr: "\u062E\u0628\u064A\u0631 \u0645\u0633\u0643 \u0627\u0644\u062F\u0641\u0627\u062A\u0631",
-    initials: "AG",
+    initials: "CF",
     typingMinMs: 2e3,
     typingMaxMs: 4500
   },
   technical: {
-    displayName: "Thomas Roy",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Support technique",
     titleEn: "Technical support",
     titleAr: "\u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u062A\u0642\u0646\u064A",
-    initials: "TR",
+    initials: "CF",
     typingMinMs: 1e3,
     typingMaxMs: 2400
   },
   sales: {
-    displayName: "Catherine Dubois",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Conseill\xE8re mandats",
     titleEn: "Client advisor",
     titleAr: "\u0645\u0633\u062A\u0634\u0627\u0631\u0629 \u0627\u0644\u0639\u0642\u0648\u062F",
-    initials: "CD",
+    initials: "CF",
     typingMinMs: 1500,
     typingMaxMs: 3500
   },
   compliance: {
-    displayName: "Isabelle Fontaine",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Responsable conformit\xE9",
     titleEn: "Compliance officer",
     titleAr: "\u0645\u0633\u0624\u0648\u0644\u0629 \u0627\u0644\u0627\u0645\u062A\u062B\u0627\u0644",
-    initials: "IF",
+    initials: "CF",
     typingMinMs: 2200,
     typingMaxMs: 4800
   },
   onboarding: {
-    displayName: "Camille Bergeron",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Accompagnement nouveaux clients",
     titleEn: "Onboarding specialist",
     titleAr: "\u0645\u0631\u0627\u0641\u0642\u0629 \u0627\u0644\u0639\u0645\u0644\u0627\u0621 \u0627\u0644\u062C\u062F\u062F",
-    initials: "CB",
+    initials: "CF",
     typingMinMs: 1300,
     typingMaxMs: 3e3
   },
   messaging: {
-    displayName: "Nadine Lavoie",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Relations client",
     titleEn: "Client relations",
     titleAr: "\u0639\u0644\u0627\u0642\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u0621",
-    initials: "NL",
+    initials: "CF",
     typingMinMs: 1100,
     typingMaxMs: 2600
   },
   "procedure-guide": {
-    displayName: "Camille Bergeron",
+    displayName: "Assistant Compta-Flow",
     titleFr: "Accompagnement dossier",
     titleEn: "File coordinator",
     titleAr: "\u0645\u0631\u0627\u0641\u0642\u0629 \u0627\u0644\u0645\u0644\u0641",
-    initials: "CB",
+    initials: "CF",
     typingMinMs: 1300,
     typingMaxMs: 3e3
   }
@@ -132,7 +132,7 @@ Ton conversationnel:
 - Premi\xE8re personne, chaleureux, professionnel, jamais robotique
 - Phrases courtes et naturelles; \xE9vite les listes num\xE9rot\xE9es sauf si indispensable
 - Tu peux dire \xAB Je regarde \xE7a \xBB, \xAB Bonne question \xBB, \xAB Un instant \xBB \u2014 avec parcimonie
-- Termine parfois par ton pr\xE9nom au premier message (\xAB \u2014 Sophie \xBB)
+- Termine parfois par ta signature au premier message (\xAB \u2014 Assistant Compta-Flow \xBB)
 - 2 \xE0 4 courts paragraphes maximum; une question de suivi si pertinent
 
 Interdit absolu:
@@ -558,6 +558,10 @@ var CONFIG = {
     SUB_ADMIN_EMAILS: ["comptable@compta-flow.net", "partenaire@compta-flow.net"],
     SUPPORT_EMAIL: "contact@compta-flow.net",
     INTAKE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSdF_7Sfi0fbRwGezELWVdGZ9QzUtQnY-FTI5ROmVXB0sooPHg/viewform",
+    // Lot A12-5 : formulaire Google du diagnostic gratuit (8 questions).
+    // URL publique collée le 2026-11-06. Chaîne vide = la section ne
+    // s'affiche pas (garde-fou du composant FreeDiagnosticSection).
+    DIAGNOSTIC_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLScd38id-Z2JkEWkwweE7PTDNFzdV2I4MApfJOAPUKek-efHOA/viewform",
     SITE_URL: "https://compta-flow.net",
     /** Destinataire par défaut des virements Interac plateforme (distinct des comptes auth admin). */
     INTERAC_EMAIL: "compta-flow@outlook.com"
@@ -1064,6 +1068,42 @@ var SERVICE_PROCEDURES = {
       baseDeliveryStep(6)
     ]
   },
+  businessStart: {
+    serviceId: "businessStart",
+    estimatedDays: 10,
+    steps: [
+      baseMandateStep(1),
+      {
+        id: "registration",
+        order: 2,
+        titleKey: "procedure.businessStart.steps.registration.title",
+        descKey: "procedure.businessStart.steps.registration.desc",
+        portalPath: "messaging",
+        documents: [],
+        fields: [
+          { id: "business_name", labelKey: "procedure.fields.businessName", required: true }
+        ]
+      },
+      baseVaultDocsStep(3, [
+        { id: "id_document", labelKey: "procedure.docs.idDocument", required: true },
+        { id: "registration_cert", labelKey: "procedure.docs.registrationCert", required: false }
+      ]),
+      {
+        id: "setup",
+        order: 4,
+        titleKey: "procedure.businessStart.steps.setup.title",
+        descKey: "procedure.businessStart.steps.setup.desc",
+        portalPath: "support",
+        documents: [],
+        fields: [
+          { id: "gst_account", labelKey: "procedure.fields.gstAccount", required: false },
+          { id: "provincial_tax_account", labelKey: "procedure.fields.provincialTaxAccount", required: false }
+        ]
+      },
+      baseCpaReviewStep(5),
+      baseDeliveryStep(6)
+    ]
+  },
   taxHelpAutonomous: {
     serviceId: "taxHelpAutonomous",
     estimatedDays: 14,
@@ -1099,6 +1139,19 @@ var SERVICE_PROCEDURES = {
         fields: []
       },
       baseDeliveryStep(6)
+    ]
+  },
+  corporateYearEnd: {
+    serviceId: "corporateYearEnd",
+    estimatedDays: 21,
+    steps: [
+      baseMandateStep(1),
+      baseVaultDocsStep(2, [
+        { id: "all_bank_statements", labelKey: "procedure.docs.allBankStatements", required: true },
+        { id: "prior_ledger", labelKey: "procedure.docs.priorLedger", required: false },
+        { id: "prior_returns", labelKey: "procedure.docs.priorReturns", required: false }
+      ]),
+      baseDeliveryStep(3)
     ]
   }
 };
@@ -2247,12 +2300,17 @@ var supabaseAnonKey = resolveSupabaseAnonKey();
 var serviceRoleKey = resolveSupabaseServiceRoleKey();
 var supabaseClientKey = serviceRoleKey || supabaseAnonKey || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsYWNlaG9sZGVyIn0.placeholder";
 var supabase = createClient(supabaseUrl, supabaseClientKey);
+function timingSafeEqualStr(a, b) {
+  const ba = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
 function isInternalAgentRequest(req) {
   if (!ADMIN_SECRET) return false;
   const headerSecret = req.headers["x-comptaflow-internal"];
-  if (headerSecret && String(headerSecret) === ADMIN_SECRET) return true;
+  if (headerSecret && timingSafeEqualStr(String(headerSecret), ADMIN_SECRET)) return true;
   const bearer = req.headers.authorization?.split(" ")[1];
-  if (bearer && bearer === ADMIN_SECRET) return true;
+  if (bearer && timingSafeEqualStr(bearer, ADMIN_SECRET)) return true;
   return false;
 }
 function isCronRequest(req) {
@@ -2346,6 +2404,7 @@ var saveDb = (data) => {
   }
 };
 var app = express();
+app.set("trust proxy", 1);
 var PORT = process.env.PORT || 3e3;
 var ALLOWED_ORIGINS = [/^https:\/\/(?:[\w-]+\.)*compta-flow\.net$/, /^https:\/\/[\w-]+\.vercel\.app$/];
 app.use(cors({
@@ -2371,6 +2430,11 @@ var rateLimiter = (limit, windowMs) => {
     const ip = req.ip || req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
     const key = `${ip.toString()}:${req.path}`;
     const now = Date.now();
+    if (Object.keys(rateLimitStore).length > 2e3) {
+      for (const k of Object.keys(rateLimitStore)) {
+        if (rateLimitStore[k].resetTime < now) delete rateLimitStore[k];
+      }
+    }
     if (!rateLimitStore[key] || rateLimitStore[key].resetTime < now) {
       rateLimitStore[key] = {
         count: 1,
@@ -3646,7 +3710,6 @@ app.get("/sitemap.xml", (_req, res) => {
     { path: "/confiance", priority: "0.7", changefreq: "monthly" },
     { path: "/calculateur-taxes", priority: "0.9", changefreq: "monthly" },
     { path: "/ressources", priority: "0.8", changefreq: "weekly" },
-    { path: "/login", priority: "0.6", changefreq: "monthly" },
     { path: "/privacy", priority: "0.3", changefreq: "yearly" },
     { path: "/legal", priority: "0.3", changefreq: "yearly" },
     { path: "/cookies", priority: "0.3", changefreq: "yearly" },
