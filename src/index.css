@@ -232,3 +232,75 @@ html {
     animation: none;
   }
 }
+
+/* Accessibilité : lien d'évitement « Aller au contenu », visible seulement
+   lorsqu'il reçoit le focus clavier. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 1rem 1rem;
+  background: var(--color-gold);
+  color: var(--color-noir);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 0;
+  outline: 2px solid var(--color-noir);
+  outline-offset: -4px;
+}
+
+/* États de focus clavier visibles pour les liens, boutons et zones
+   interactives qui n'ont pas la classe dédiée .focus-ring. Les champs de
+   formulaire gardent leurs anneaux Tailwind propres. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.65);
+  outline-offset: 2px;
+}
+
+/* Impression (bouton « Imprimer la grille ») : fond blanc, texte foncé,
+   aucun élément de navigation ni bouton. */
+@media print {
+  nav,
+  footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .text-ivoire,
+  .text-silver {
+    color: #111111 !important;
+  }
+
+  .text-gold {
+    color: #7a5c00 !important;
+  }
+
+  .text-slate-400,
+  .text-slate-500 {
+    color: #444444 !important;
+  }
+}

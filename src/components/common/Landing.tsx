@@ -7,16 +7,25 @@ import {
   Download,
   Clock3,
   Globe,
-  Tag
+  Tag,
+  ShieldCheck,
+  Scale,
+  Rocket,
+  FileSpreadsheet,
+  FileText,
+  CalendarCheck
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
+import { Reveal } from '../ui/Reveal';
 import { useLanguage } from '../../hooks/useLanguage';
 import { ServicesCatalogSection } from './ServicesCatalogSection';
 import { PricingGrid } from './PricingGrid';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { TeamAndTools } from './TeamAndTools';
+import { DeadlineCountdown } from './DeadlineCountdown';
+import { MiniTaxCalculator } from './MiniTaxCalculator';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { getActiveRegions } from '../../lib/canadaNetwork';
 import { CONFIG } from '../../lib/config';
@@ -125,6 +134,7 @@ export function Landing() {
                   {lang === 'en' ? 'Open my file' : lang === 'ar' ? 'فتح ملفي' : 'Ouvrir mon dossier'}
                 </Button>
               </div>
+              <DeadlineCountdown />
             </motion.div>
 
             <motion.div 
@@ -134,13 +144,13 @@ export function Landing() {
               className="relative mt-10 lg:mt-0"
             >
               {/* Outer decorative ambient glow */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-gold/15 to-indigo-500/10 rounded-[32px] blur-3xl opacity-60 pointer-events-none" />
+              <div aria-hidden="true" className="absolute -inset-4 bg-gradient-to-r from-gold/15 to-indigo-500/10 rounded-[32px] blur-3xl opacity-60 pointer-events-none" />
 
               {/* Main Mock Portal Card */}
               <div className="p-5 sm:p-8 rounded-[28px] glass-card premium-border-gold relative overflow-hidden group select-none">
                 {/* Corner Accents */}
-                <div className="absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-gold/40 rounded-tl-[28px]" />
-                <div className="absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-gold/40 rounded-br-[28px]" />
+                <div aria-hidden="true" className="absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-gold/40 rounded-tl-[28px]" />
+                <div aria-hidden="true" className="absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-gold/40 rounded-br-[28px]" />
                 
                 {/* Mock Portal Header */}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b border-white/5 pb-5 mb-6">
@@ -170,7 +180,7 @@ export function Landing() {
                     </div>
                     {/* SVG Line Graph */}
                     <div className="h-16 w-full pt-2">
-                      <svg viewBox="0 0 300 60" className="w-full h-full">
+                      <svg viewBox="0 0 300 60" className="w-full h-full" aria-hidden="true" focusable="false">
                         <defs>
                           <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.25" />
@@ -266,6 +276,16 @@ export function Landing() {
         </div>
       </header>
 
+      {/* Bandeau de confiance */}
+      <div className="relative z-10 border-y border-gold/15 bg-gold/[0.02]">
+        <div className="max-w-7xl mx-auto px-6 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2 text-[11px] font-bold uppercase tracking-widest text-silver">
+          <span className="flex items-center gap-2"><Globe size={13} className="shrink-0 text-gold" aria-hidden />{lang === 'fr' ? '100 % en ligne, partout au Canada' : '100% online, across Canada'}</span>
+          <span className="flex items-center gap-2"><ShieldCheck size={13} className="shrink-0 text-gold" aria-hidden />{lang === 'fr' ? 'Renseignements protégés — Loi 25' : 'Protected information — Law 25'}</span>
+          <span className="flex items-center gap-2"><Scale size={13} className="shrink-0 text-gold" aria-hidden />{lang === 'fr' ? 'Pas un cabinet de CPA' : 'Not a CPA firm'}</span>
+          <span className="flex items-center gap-2"><Tag size={13} className="shrink-0 text-gold" aria-hidden />{lang === 'fr' ? 'Prix fixes affichés' : 'Fixed prices, posted upfront'}</span>
+        </div>
+      </div>
+
       {/* Bandeau saisonnier — fin d'année (sous le hero) */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 mt-10">
         <div className="bg-gold text-noir rounded-2xl px-6 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center shadow-[0_16px_48px_rgba(212,175,55,0.25)]">
@@ -284,7 +304,7 @@ export function Landing() {
       <div className="marquee-pause border-y border-gold/20 py-5 bg-gold/[0.02] overflow-hidden whitespace-nowrap">
         <div className="flex animate-marquee">
           {[1, 2].map((i) => (
-            <div key={i} className="flex shrink-0">
+            <div key={i} className="flex shrink-0" aria-hidden={i === 2}>
               {tickerItems.map((text) => (
                 <span key={text} className="mx-10 text-sm font-serif tracking-[0.2em] text-silver uppercase flex items-center gap-4">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold" /> {text}
@@ -303,6 +323,9 @@ export function Landing() {
       {/* Tools Section */}
       <TeamAndTools />
 
+      {/* Mini-calculatrice de taxes */}
+      <MiniTaxCalculator />
+
       {/* Process Section */}
       <section id="processus" className="py-24 bg-surface relative overflow-hidden scroll-mt-28 md:scroll-mt-32">
         <div className="absolute inset-0 brand-hero-glow pointer-events-none opacity-50" />
@@ -312,14 +335,16 @@ export function Landing() {
             <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight italic">{t('process.title')}</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-left relative">
+          <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-left relative">
             {/* Connecting line */}
-            <div className="absolute top-10 left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent hidden lg:block opacity-30" />
-            
+            <div className="absolute top-10 left-[12%] right-[12%] h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent hidden lg:block opacity-30" />
+
             {[
               { n: 1, t: t('process.step1Title'), d: t('process.step1Desc') },
               { n: 2, t: t('process.step2Title'), d: t('process.step2Desc') },
               { n: 3, t: t('process.step3Title'), d: t('process.step3Desc') },
+              { n: 4, t: t('process.step4Title'), d: t('process.step4Desc') },
             ].map((step, i) => (
               <div key={i} className="space-y-6 relative group">
                 <div className="w-20 h-20 rounded-full border border-gold flex items-center justify-center bg-noir text-gold font-serif text-3xl font-bold relative z-10 group-hover:bg-gold group-hover:text-noir transition-all duration-500 shadow-[0_0_0_8px_var(--color-noir)]">
@@ -330,12 +355,14 @@ export function Landing() {
               </div>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
       {/* Confiance — aperçu, page complète à /confiance */}
       <section className="py-24 bg-surface relative overflow-hidden">
+        <Reveal>
         <div className="max-w-5xl mx-auto px-6 text-center space-y-6">
           <span className="text-gold text-xs font-black tracking-[0.4em] uppercase">{lang === 'fr' ? 'Confiance et sécurité' : 'Trust & Security'}</span>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-ivoire">{lang === 'fr' ? 'Vos documents restent protégés' : 'Your documents stay protected'}</h2>
@@ -348,6 +375,33 @@ export function Landing() {
             {lang === 'fr' ? 'Voir comment on protège vos données' : 'See how we protect your data'}
           </Button>
         </div>
+        </Reveal>
+      </section>
+
+      {/* Nouvel entrepreneur */}
+      <section className="py-20 bg-noir relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-6">
+          <Reveal>
+          <div className="rounded-3xl border border-gold/25 bg-gold/[0.03] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center gap-8">
+            <span className="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+              <Rocket size={26} aria-hidden />
+            </span>
+            <div className="space-y-3 flex-1">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-ivoire">
+                {lang === 'fr' ? 'Nouvel entrepreneur ?' : 'New entrepreneur?'}
+              </h2>
+              <p className="text-silver font-light leading-relaxed">
+                {lang === 'fr'
+                  ? 'Vous partez en affaires ou vous venez de vous incorporer ? On met vos livres en place dès le départ : immatriculation, numéros de taxes et organisation comptable propre, pour ne jamais avoir à rattraper.'
+                  : 'Starting out or newly incorporated? We set your books up right from day one: registration, tax numbers and clean accounting organization, so you never have to catch up.'}
+              </p>
+            </div>
+            <Button variant="gold" size="lg" onClick={goToIntake} className="shrink-0 group">
+              {lang === 'fr' ? 'Ouvrir mon dossier' : 'Open my file'} <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </div>
+          </Reveal>
+        </div>
       </section>
 
       <section id="faq" className="py-24 scroll-mt-28 md:scroll-mt-32">
@@ -357,12 +411,18 @@ export function Landing() {
             <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight">{t('faq.title')}</h2>
           </div>
 
+          <Reveal>
           <div className="space-y-4">
             {[
               { q: t('faq.q1'), a: t('faq.a1') },
               { q: t('faq.q2'), a: t('faq.a2') },
               { q: t('faq.q3'), a: t('faq.a3') },
               { q: t('faq.q4'), a: t('faq.a4') },
+              { q: t('faq.q5'), a: t('faq.a5') },
+              { q: t('faq.q6'), a: t('faq.a6') },
+              { q: t('faq.q7'), a: t('faq.a7') },
+              { q: t('faq.q8'), a: t('faq.a8') },
+              { q: t('faq.q9'), a: t('faq.a9') },
             ].map((item, i) => (
               <details key={i} className="group border-b border-white/10 pb-4">
                 <summary className="list-none cursor-pointer py-4 flex justify-between items-center text-lg font-medium hover:text-gold transition-colors">
@@ -372,6 +432,113 @@ export function Landing() {
                 <p className="text-silver font-light text-sm leading-relaxed pb-4 max-w-2xl">{item.a}</p>
               </details>
             ))}
+          </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Ressources gratuites */}
+      <section className="py-20 bg-surface relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 space-y-10">
+          <div className="text-center space-y-4">
+            <span className="text-gold text-xs font-bold tracking-[0.4em] uppercase">{lang === 'fr' ? 'Ressources gratuites' : 'Free resources'}</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold tracking-tight">
+              {lang === 'fr' ? 'Des outils offerts, sans inscription.' : 'Free tools, no sign-up.'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-3xl glass-card premium-border-gold p-7 space-y-4 flex flex-col">
+              <span className="w-11 h-11 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold">
+                <FileSpreadsheet size={20} aria-hidden />
+              </span>
+              <h3 className="text-lg font-serif font-bold text-ivoire">
+                {lang === 'fr' ? 'Modèle de suivi des acomptes provisionnels 2027' : '2027 instalment tracker template'}
+              </h3>
+              <p className="text-sm text-silver font-light leading-relaxed flex-1">
+                {lang === 'fr'
+                  ? 'Le tableur Excel pour planifier vos quatre acomptes trimestriels de 2027 et ne plus jamais manquer une échéance.'
+                  : 'The Excel spreadsheet to plan your four 2027 quarterly instalments and never miss a deadline again.'}
+              </p>
+              <a
+                href="/modele-acomptes-provisionnels-2027.xlsx"
+                download
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold hover:underline focus-ring"
+              >
+                <Download size={14} />
+                {lang === 'fr' ? 'Télécharger le modèle (Excel)' : 'Download the template (Excel)'}
+              </a>
+            </div>
+
+            <div className="rounded-3xl glass-card p-7 space-y-4 flex flex-col">
+              <span className="w-11 h-11 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold">
+                <FileText size={20} aria-hidden />
+              </span>
+              <h3 className="text-lg font-serif font-bold text-ivoire">
+                {lang === 'fr' ? 'Guide : quoi garder 6 ans' : 'Guide: what to keep for 6 years'}
+              </h3>
+              <p className="text-sm text-silver font-light leading-relaxed flex-1">
+                {lang === 'fr'
+                  ? 'Les documents comptables et fiscaux à conserver, et combien de temps, pour rester en règle.'
+                  : 'Which accounting and tax documents to keep, and for how long, to stay compliant.'}
+              </p>
+              <a
+                href="/guide-quoi-garder-6-ans.pdf"
+                download
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold hover:underline focus-ring"
+              >
+                <Download size={14} />
+                {lang === 'fr' ? 'Télécharger le guide (PDF)' : 'Download the guide (PDF)'}
+              </a>
+            </div>
+
+            <div className="rounded-3xl glass-card p-7 space-y-4 flex flex-col">
+              <span className="w-11 h-11 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold">
+                <FileText size={20} aria-hidden />
+              </span>
+              <h3 className="text-lg font-serif font-bold text-ivoire">
+                {lang === 'fr' ? 'Guide : fermer 2026 proprement' : 'Guide: close 2026 cleanly'}
+              </h3>
+              <p className="text-sm text-silver font-light leading-relaxed flex-1">
+                {lang === 'fr'
+                  ? 'La liste de vérification de fin d’année pour fermer vos livres sans rien oublier.'
+                  : 'The year-end checklist to close your books without forgetting a thing.'}
+              </p>
+              <a
+                href="/guide-close-2026-cleanly.pdf"
+                download
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold hover:underline focus-ring"
+              >
+                <Download size={14} />
+                {lang === 'fr' ? 'Télécharger le guide (PDF)' : 'Download the guide (PDF)'}
+              </a>
+            </div>
+          </div>
+
+          {/* Saison des impôts 2027 — pré-inscription */}
+          <div className="rounded-3xl border border-gold/30 bg-gold/[0.04] p-7 sm:p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
+            <span className="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+              <CalendarCheck size={22} aria-hidden />
+            </span>
+            <div className="space-y-2 flex-1">
+              <h3 className="text-xl font-serif font-bold text-ivoire">
+                {lang === 'fr' ? 'Saison des impôts 2027 : réservez votre place' : '2027 tax season: save your spot'}
+              </h3>
+              <p className="text-sm text-silver font-light leading-relaxed">
+                {lang === 'fr'
+                  ? 'Les places pour la saison des impôts 2027 se réservent dès maintenant. Pré-inscrivez-vous en deux minutes, sans engagement : on vous écrit quand l’ouverture des dossiers commence.'
+                  : 'Spots for the 2027 tax season are booking now. Pre-register in two minutes, no obligation: we write to you when file opening begins.'}
+              </p>
+            </div>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfwVqeQNjcgGwNtcmjoKzNE2jPdYsvCGAP2B8Bw_MHiSkUUug/viewform"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-gold text-noir text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity shrink-0 focus-ring"
+            >
+              {lang === 'fr' ? 'Me pré-inscrire' : 'Pre-register'}
+              <ArrowRight size={14} />
+            </a>
           </div>
         </div>
       </section>

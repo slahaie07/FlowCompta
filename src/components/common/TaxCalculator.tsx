@@ -6,6 +6,7 @@ import {
   type ProvinceCode,
   calculateTaxFromNet,
   calculateTaxFromGross,
+  getProvinceTaxComponents,
   getTaxSubtitle,
   formatMoney,
 } from '../../lib/financeUtils';
@@ -384,6 +385,60 @@ Guidance tool — https://compta-flow.net/calculateur-taxes`;
             </div>
           </div>
         </main>
+
+        {/* Taux de taxes par province et territoire — tableau statique de référence */}
+        <section className="mt-16 space-y-6">
+          <h2 className="text-2xl md:text-3xl font-serif font-bold">
+            {isFr ? 'Taux de taxes par province et territoire' : 'Sales tax rates by province and territory'}
+          </h2>
+          <p className="text-silver text-sm font-light max-w-2xl">
+            {isFr
+              ? 'Nous servons des clients partout au Canada. Voici les taxes de vente applicables dans chaque province et territoire, et leur taux combiné sur un montant avant taxes.'
+              : 'We serve clients across Canada. Here are the sales taxes that apply in each province and territory, and their combined rate on a pre-tax amount.'}
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-gold/15">
+            <table className="w-full text-sm min-w-[560px]">
+              <thead>
+                <tr className="bg-gold/[0.06] text-left">
+                  <th scope="col" className="px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-gold">
+                    {isFr ? 'Province / territoire' : 'Province / territory'}
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-gold">
+                    {isFr ? 'Taxes applicables' : 'Applicable taxes'}
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-gold text-right">
+                    {isFr ? 'Taux combiné' : 'Combined rate'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(CANADIAN_REGIONS).map(([code, reg]) => {
+                  const components = getProvinceTaxComponents(code as ProvinceCode);
+                  const combined = components.reduce((sum, c) => sum + (c.rateNum / c.rateDen) * 100, 0);
+                  const combinedLabel = new Intl.NumberFormat(isFr ? 'fr-CA' : 'en-CA', {
+                    maximumFractionDigits: 3,
+                  }).format(combined);
+                  return (
+                    <tr key={code} className="border-t border-white/5">
+                      <td className="px-5 py-3 text-ivoire font-medium">{isFr ? reg.nameFr : reg.nameEn}</td>
+                      <td className="px-5 py-3 text-silver font-light">
+                        {components
+                          .map((c) => `${isFr ? c.labelFr : c.labelEn} (${isFr ? c.rateLabelFr : c.rateLabelEn})`)
+                          .join(' + ')}
+                      </td>
+                      <td className="px-5 py-3 text-right font-mono text-gold">{isFr ? `${combinedLabel} %` : `${combinedLabel}%`}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] leading-relaxed text-slate-400">
+            {isFr
+              ? 'Au Québec, la TVQ se calcule sur le montant avant taxes, sans la TPS : le taux combiné de 14,975 % s’applique donc directement au montant net.'
+              : 'In Quebec, the QST is calculated on the amount before taxes, without the GST: the combined 14.975% rate therefore applies directly to the net amount.'}
+          </p>
+        </section>
       </div>
       <SiteFooter />
     </div>

@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, HashRouter, Routes, Route, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { UserData } from './types';
 
 import { Landing } from './components/common/Landing';
+import { MobileCtaBar } from './components/common/MobileCtaBar';
+import { BackToTop } from './components/ui/BackToTop';
 import { getOAuthDisplayName } from './lib/authOAuth';
 import { getPortalHomePath } from './portals/config/paths';
 import { LegacyDashboardRedirect } from './portals/shared/LegacyDashboardRedirect';
@@ -65,6 +67,9 @@ const ConfiancePage = lazy(() =>
 const TaxCalculator = lazy(() =>
   import('./components/common/TaxCalculator').then((m) => ({ default: m.TaxCalculator }))
 );
+const NotFound = lazy(() =>
+  import('./components/common/NotFound').then((m) => ({ default: m.NotFound }))
+);
 
 function RouteFallback() {
   return (
@@ -91,7 +96,18 @@ function AppContent() {
   const { user, userData, loading, logout, isAuthenticated, refreshProfile } = useAuth();
   const { mode, toggleMode } = useAppMode();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
+
+  // Barre d'action mobile et bouton « retour en haut » : pages publiques
+  // seulement — jamais dans les portails ni les écrans d'authentification.
+  const isPrivateArea =
+    location.pathname.startsWith('/portal') ||
+    location.pathname.startsWith('/dashboard') ||
+    location.pathname.startsWith('/auth') ||
+    location.pathname === '/login' ||
+    location.pathname === '/onboarding' ||
+    location.pathname === '/success';
 
   const portalHome = userData ? getPortalHomePath((userData.role ?? 'client') as PortalRole) : '/portal/client/overview';
 
@@ -435,9 +451,15 @@ function AppContent() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
     </Suspense>
+    {!isPrivateArea && (
+      <>
+        <MobileCtaBar />
+        <BackToTop />
+      </>
+    )}
     <LegalCookieBanner />
     </>
   );
@@ -446,7 +468,10 @@ function AppContent() {
 export default function App() {
   const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter;
   return (
-    <div className="w-full min-h-screen font-sans text-ivoire selection:bg-gold/30 selection:text-noir bg-noir overflow-x-hidden">
+    <div id="contenu-principal" tabIndex={-1} className="w-full min-h-screen font-sans text-ivoire selection:bg-gold/30 selection:text-noir bg-noir overflow-x-hidden">
+      <a href="#contenu-principal" className="skip-link">
+        Aller au contenu
+      </a>
       <ErrorBoundary>
         <CanadaNetworkProvider>
           <Router>

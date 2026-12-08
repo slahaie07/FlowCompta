@@ -8,6 +8,8 @@ import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { toast } from 'sonner';
 import { useLanguage } from '../../hooks/useLanguage';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { SITE } from '../../lib/canadaNetwork';
 import { getAuthRedirectUrl } from '../../lib/authOAuth';
 import { mapSupabaseAuthError } from '../../lib/authErrors';
 import { CONFIG } from '../../lib/config';
@@ -25,6 +27,17 @@ export function Auth({ onAuthentication, mockLogin }: AuthProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t, lang } = useLanguage();
+  const isFr = lang === 'fr';
+
+  usePageMeta({
+    title: isFr ? 'Connexion client | ComptaFlow' : 'Client Login | ComptaFlow',
+    description: isFr
+      ? 'Connectez-vous à votre espace client ComptaFlow : coffre-fort de documents, factures, déclarations et suivi de dossier, hébergé au Canada.'
+      : 'Log in to your ComptaFlow client portal: document vault, invoices, filings and file tracking, hosted in Canada.',
+    lang: isFr ? 'fr' : 'en',
+    canonical: `${SITE.url}/login`,
+  });
+
   const nextPath = searchParams.get('next') || '/portal';
   const [view, setView] = useState<AuthView>(() =>
     searchParams.get('register') === '1' ? 'register' : 'choice'

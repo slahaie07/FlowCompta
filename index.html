@@ -195,6 +195,46 @@
             "@type": "Answer",
             "text": "L'ouverture de dossier coûte 149 $, offerte aux 10 premiers clients. L'accès au portail est inclus ; vous ne payez ensuite que pour les travaux effectués."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels sont vos délais de réponse et de production ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nous répondons par écrit sous 4 h ouvrables. Ensuite, vos livrables suivent le rythme de votre forfait : sommaire et conciliations chaque mois pour les forfaits mensuels, chaque trimestre pour le forfait Micro. Les rapports de taxes sont produits avant chaque échéance gouvernementale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels documents dois-je vous fournir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour démarrer : vos relevés bancaires et de cartes, vos factures de ventes et d'achats. Ensuite, vous déposez vos pièces chaque mois dans votre dossier d'échange sécurisé — par photo, courriel ou téléversement. On vous dit exactement ce qui manque, par écrit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Je change de teneur de livres, comment ça se passe ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simplement : vous remplissez la fiche nouveau client, on récupère vos soldes d'ouverture et vos derniers rapports, puis on repart vos livres à jour. Aucun contrat à long terme ne vous retient : nos mandats se résilient avec un préavis écrit de 30 jours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "J'ai des mois de retard dans mes livres, pouvez-vous m'aider ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, le rattrapage fait partie de nos services courants. On commence par un état des lieux écrit, puis une soumission fixe selon le nombre de mois à reprendre — vous savez le prix total avant qu'on commence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels logiciels utilisez-vous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sage 50 pour la tenue de livres, Excel pour les suivis et rapports sur mesure, et ProFile pour la préparation des déclarations de revenus. Vos données restent hébergées au Canada."
+          }
         }
       ]
     }
@@ -204,6 +244,8 @@
 
     <!-- Polices auto-hébergées (marche 2 LCP) : Inter + Playfair Display variables, aucun appel Google Fonts -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-var-latin.woff2" crossorigin>
+    <!-- Logo de l'en-tête préchargé : c'est l'image visible dès l'arrivée sur le site -->
+    <link rel="preload" as="image" href="/logo-comptaflow-transparent-sm.webp" fetchpriority="high">
     <style>
       /* Inter — latin */
       @font-face {

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Sparkles, LogIn } from 'lucide-react';
+import { ArrowRight, Check, Sparkles, LogIn, Printer, Clock3 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useLanguage } from '../../hooks/useLanguage';
 import { CONFIG } from '../../lib/config';
@@ -246,6 +246,12 @@ export function PricingGrid() {
               ? 'اعثر على الباقة التي تتناسب مع واقعك الضريبي واحتياجاتك المحاسبية.'
               : 'Trouvez le forfait qui correspond à votre réalité fiscale et à vos besoins comptables.'}
           </p>
+          <p className="flex justify-center">
+            <span className="inline-flex items-center gap-2 border border-gold/30 bg-gold/[0.06] rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-gold/90">
+              <Clock3 size={13} className="shrink-0 text-gold" aria-hidden />
+              {lang === 'en' ? 'Reply within 24 business hours' : lang === 'ar' ? 'ردّ خلال 24 ساعة عمل' : 'Réponse en moins de 24 h ouvrables'}
+            </span>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -295,7 +301,7 @@ export function PricingGrid() {
                 </ul>
               </div>
 
-              <div className="pt-8">
+              <div className="pt-8 print-hide">
                 <Button
                   variant={tier.popular ? 'gold' : 'secondary'}
                   className="w-full gap-2 text-xs font-bold uppercase tracking-widest h-12 rounded-2xl"
@@ -306,6 +312,25 @@ export function PricingGrid() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Ouverture de dossier + impression de la grille */}
+        <div className="max-w-4xl mx-auto text-center space-y-4">
+          <p className="text-sm text-silver font-light leading-relaxed">
+            {lang === 'en'
+              ? 'File opening fee: $149, waived for the first 10 clients. No opening fee for tax-only files.'
+              : lang === 'ar'
+              ? 'رسوم فتح الملف: 149 دولاراً، مجاناً لأول 10 عملاء. لا رسوم فتح لملفات الضرائب فقط.'
+              : 'Frais d’ouverture de dossier : 149 $, offerts aux 10 premiers clients. Aucun frais d’ouverture pour les mandats d’impôts seulement.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="print-hide inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 hover:border-gold/40 text-xs font-bold uppercase tracking-widest text-silver hover:text-gold transition-colors cursor-pointer focus-ring"
+          >
+            <Printer size={14} />
+            {lang === 'en' ? 'Print the pricing grid' : lang === 'ar' ? 'طباعة شبكة الأسعار' : 'Imprimer la grille'}
+          </button>
         </div>
 
         {/* Custom Service Callout */}

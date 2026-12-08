@@ -1,3 +1,4 @@
+import { Facebook, Linkedin, MessageSquareText } from 'lucide-react';
 import { CONFIG } from '../../lib/config';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -21,7 +22,21 @@ export function SiteFooter() {
                 <br />
                 <a href="tel:+18736552473" className="inline-flex items-center min-h-11 hover:text-gold transition-colors focus-ring">873-655-2473</a>
                 <br />
+                <a href="sms:+18736552473" className="inline-flex items-center gap-2 min-h-11 hover:text-gold transition-colors focus-ring">
+                  <MessageSquareText size={14} className="text-gold/80" aria-hidden />
+                  {lang === 'fr' ? 'Textez-nous : 873-655-2473' : 'Text us: 873-655-2473'}
+                </a>
+                <br />
                 {lang === 'fr' ? 'Lun–ven, 9 h à 17 h (HE) · Réponse écrite sous 4 h ouvrables' : 'Mon–Fri, 9 a.m.–5 p.m. (ET) · Written reply within 4 business hours'}
+              </p>
+              <p className="flex items-center gap-3 pt-1">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">{lang === 'fr' ? 'Suivez-nous' : 'Follow us'}</span>
+                <a href="https://www.facebook.com/profile.php?id=61591453943172" target="_blank" rel="noreferrer" aria-label="Compta-Flow sur Facebook" className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gold/25 text-gold/90 hover:text-gold hover:border-gold/60 transition-colors focus-ring">
+                  <Facebook size={16} aria-hidden />
+                </a>
+                <a href="https://www.linkedin.com/company/compta-flow" target="_blank" rel="noreferrer" aria-label="Compta-Flow sur LinkedIn" className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gold/25 text-gold/90 hover:text-gold hover:border-gold/60 transition-colors focus-ring">
+                  <Linkedin size={16} aria-hidden />
+                </a>
               </p>
             </div>
             <div className="space-y-4">

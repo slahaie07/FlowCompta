@@ -166,13 +166,15 @@ export const i18n = {
     // Process
     process: {
       tagline: "Article II — Le flux",
-      title: "Trois étapes. Un seul flux.",
-      step1Title: "Choisissez vos services",
-      step1Desc: "Créez votre compte, puis choisissez votre forfait mensuel, service à la carte ou mandat horaire depuis votre portail sécurisé.",
-      step2Title: "Déposez vos pièces",
-      step2Desc: "Glissez-déposez vos reçus, T4, factures dans votre coffre-fort chiffré et hébergé au Canada.",
-      step3Title: "Suivez & Récupérez",
-      step3Desc: "Suivez l'avancement de vos déclarations et récupérez vos livrables validés en direct."
+      title: "Quatre étapes. Un seul flux.",
+      step1Title: "Remplissez la fiche",
+      step1Desc: "Deux minutes en ligne : la fiche nouveau client nous dit qui vous êtes, votre province et les services qu'il vous faut. Aucun appel requis.",
+      step2Title: "Recevez la soumission écrite",
+      step2Desc: "Vous recevez une soumission écrite au prix fixe affiché, sans engagement. Vous acceptez seulement si le prix vous convient.",
+      step3Title: "Mandat et dépôt Interac",
+      step3Desc: "Vous signez la lettre de mandat, puis le dépôt part par virement Interac : 149 $ d'ouverture (offerts aux 10 premiers clients) plus le premier versement de votre forfait.",
+      step4Title: "Documents par moyen sécurisé",
+      step4Desc: "Vous déposez relevés, factures et reçus dans votre dossier d'échange sécurisé, hébergé au Canada. On s'occupe du reste, vous suivez l'avancement en ligne."
     },
 
     // FAQ
@@ -187,6 +189,16 @@ export const i18n = {
       a3: "Oui. Vos fichiers sont transmis chiffrés (TLS) et stockés dans une base de données hébergée au Canada, accessible uniquement par vous et votre préparateur comptable.",
       q4: "Les prix affichés incluent-ils les taxes ?",
       a4: "Non. Les tarifs sont hors taxes (TPS, TVH, TVQ, TVP, etc. selon votre province). Un devis détaillé vous est remis avant confirmation du mandat.",
+      q5: "Quels sont vos délais de réponse et de production ?",
+      a5: "Nous répondons par écrit sous 4 h ouvrables. Ensuite, vos livrables suivent le rythme de votre forfait : sommaire et conciliations chaque mois pour les forfaits mensuels, chaque trimestre pour le forfait Micro. Les rapports de taxes sont produits avant chaque échéance gouvernementale.",
+      q6: "Quels documents dois-je vous fournir ?",
+      a6: "Pour démarrer : vos relevés bancaires et de cartes, vos factures de ventes et d'achats. Ensuite, vous déposez vos pièces chaque mois dans votre dossier d'échange sécurisé — par photo, courriel ou téléversement. On vous dit exactement ce qui manque, par écrit.",
+      q7: "Je change de teneur de livres, comment ça se passe ?",
+      a7: "Simplement : vous remplissez la fiche nouveau client, on récupère vos soldes d'ouverture et vos derniers rapports, puis on repart vos livres à jour. Aucun contrat à long terme ne vous retient : nos mandats se résilient avec un préavis écrit de 30 jours.",
+      q8: "J'ai des mois de retard dans mes livres, pouvez-vous m'aider ?",
+      a8: "Oui, le rattrapage fait partie de nos services courants. On commence par un état des lieux écrit, puis une soumission fixe selon le nombre de mois à reprendre — vous savez le prix total avant qu'on commence. Les tarifs de rattrapage sont détaillés sur la page /tarifs.",
+      q9: "Quels logiciels utilisez-vous ?",
+      a9: "Sage 50 pour la tenue de livres, Excel pour les suivis et rapports sur mesure, et ProFile pour la préparation des déclarations de revenus. Vos données restent hébergées au Canada et vous gardez toujours accès à vos chiffres.",
     },
 
     // Cookies
@@ -1122,13 +1134,15 @@ export const i18n = {
     // Process
     process: {
       tagline: "Article II — The Flow",
-      title: "Three Steps. One Flow.",
-      step1Title: "Choose your services",
-      step1Desc: "Create your account, then choose your monthly package, à la carte service or hourly mandate from your secure portal.",
-      step2Title: "Upload Documents",
-      step2Desc: "Drag and drop bank statements, T4s, and receipts into your encrypted Canadian-hosted vault.",
-      step3Title: "Track & Retrieve",
-      step3Desc: "Monitor execution in real time and download your completed declarations and ledgers."
+      title: "Four Steps. One Flow.",
+      step1Title: "Fill out the intake form",
+      step1Desc: "Two minutes online: the new client form tells us who you are, your province and the services you need. No phone call required.",
+      step2Title: "Get your written quote",
+      step2Desc: "You receive a written quote at the posted fixed price, with no obligation. You only accept if the price works for you.",
+      step3Title: "Mandate and Interac deposit",
+      step3Desc: "You sign the engagement letter, then send the deposit by Interac e-Transfer: the $149 opening fee (waived for the first 10 clients) plus the first payment of your package.",
+      step4Title: "Documents through a secure channel",
+      step4Desc: "You upload statements, invoices and receipts to your secure exchange folder, hosted in Canada. We handle the rest, and you follow progress online."
     },
 
     // FAQ
@@ -1143,6 +1157,16 @@ export const i18n = {
       a3: "Yes. Files are encrypted in transit (TLS) and stored in a Canadian-hosted database, accessible only by you and your bookkeeper.",
       q4: "Do displayed prices include taxes?",
       a4: "No. Rates exclude taxes (GST, HST, QST, PST, etc. depending on your province). A detailed quote is provided before mandate confirmation.",
+      q5: "What are your response and turnaround times?",
+      a5: "We reply in writing within 4 business hours. After that, your deliverables follow your package rhythm: monthly summary and reconciliations for monthly packages, quarterly for the Micro package. Tax reports are filed before each government deadline.",
+      q6: "Which documents do I need to provide?",
+      a6: "To get started: your bank and card statements, your sales and purchase invoices. After that, you drop your receipts every month in your secure exchange folder — by photo, email or upload. We tell you exactly what is missing, in writing.",
+      q7: "I am switching bookkeepers — how does it work?",
+      a7: "Simply: you fill out the new client form, we collect your opening balances and your latest reports, then we bring your books up to date. No long-term contract holds you: our mandates can be ended with 30 days' written notice.",
+      q8: "My books are months behind — can you help?",
+      a8: "Yes, catch-up work is one of our regular services. We start with a written assessment, then a fixed quote based on the number of months to rebuild — you know the full price before we start. Catch-up rates are detailed on the /tarifs page.",
+      q9: "Which software do you use?",
+      a9: "Sage 50 for bookkeeping, Excel for custom tracking and reports, and ProFile for preparing income tax returns. Your data stays hosted in Canada and you always keep access to your numbers.",
     },
 
     // Cookies
@@ -2008,13 +2032,15 @@ export const i18n = {
     },
     process: {
       tagline: "المادة الثانية — التدفق",
-      title: "ثلاث خطوات. تدفق واحد.",
-      step1Title: "التكوين والدفع",
-      step1Desc: "أنشئ حسابك، ثم اختر باقتك الشهرية أو خدمتك أو عقدك بالساعة من بوابتك الآمنة.",
-      step2Title: "تحميل المستندات",
-      step2Desc: "اسحب وأفلت الوصولات وملفات T4 في خزنتك المشفرة والمستضافة في كندا.",
-      step3Title: "المتابعة والاستلام",
-      step3Desc: "تتبع التقدم واسترد ملفاتك وجداولك الجاهزة مباشرة."
+      title: "أربع خطوات. تدفق واحد.",
+      step1Title: "املأ استمارة العميل الجديد",
+      step1Desc: "دقيقتان عبر الإنترنت: تخبرنا الاستمارة من أنت ومقاطعتك والخدمات التي تحتاجها. دون أي مكالمة.",
+      step2Title: "استلم عرض السعر المكتوب",
+      step2Desc: "يصلك عرض سعر مكتوب بالسعر الثابت المعلن، دون أي التزام. تقبل فقط إذا ناسبك السعر.",
+      step3Title: "العقد والإيداع عبر Interac",
+      step3Desc: "توقّع خطاب التفويض، ثم ترسل الإيداع بتحويل Interac: رسوم فتح الملف 149 دولاراً (مجاناً لأول 10 عملاء) إضافة إلى الدفعة الأولى من باقتك.",
+      step4Title: "المستندات عبر وسيلة آمنة",
+      step4Desc: "ترفع كشوفاتك وفواتيرك وإيصالاتك إلى مجلد التبادل الآمن المستضاف في كندا. نتكفل بالباقي، وتتابع التقدم عبر الإنترنت."
     },
     faq: {
       tagline: "المادة الخامسة — الأسئلة الشائعة",
@@ -2026,7 +2052,17 @@ export const i18n = {
       q3: "ما هي الصيغ المقبولة للمستندات؟",
       a3: "PDF وصور وExcel وCSV حتى 4 ميجابايت.",
       q4: "كيف أتابع ملفي؟",
-      a4: "يوجد حالة لكل تفويض تظهر بالوقت الحقيقي في البوابة."
+      a4: "يوجد حالة لكل تفويض تظهر بالوقت الحقيقي في البوابة.",
+      q5: "ما هي مهل الرد والإنتاج لديكم؟",
+      a5: "نردّ كتابياً خلال 4 ساعات عمل. بعد ذلك تتبع تسليماتك إيقاع باقتك: ملخص ومطابقات كل شهر للباقات الشهرية، وكل ثلاثة أشهر لباقة ميكرو. تُنتج تقارير الضرائب قبل كل استحقاق حكومي.",
+      q6: "ما هي المستندات التي يجب أن أقدمها؟",
+      a6: "للبدء: كشوفاتك البنكية وكشوفات البطاقات، وفواتير المبيعات والمشتريات. بعد ذلك تودع مستنداتك كل شهر في مجلد التبادل الآمن — بالصورة أو البريد الإلكتروني أو الرفع. نخبرك كتابياً بما ينقص بالضبط.",
+      q7: "أغيّر محاسبي، كيف يتم ذلك؟",
+      a7: "ببساطة: تملأ استمارة العميل الجديد، ونجمع أرصدتك الافتتاحية وآخر تقاريرك، ثم نحدّث دفاترك. لا يربطك أي عقد طويل الأجل: يمكن إنهاء تفويضاتنا بإشعار كتابي قبل 30 يوماً.",
+      q8: "دفاتري متأخرة منذ أشهر، هل يمكنكم مساعدتي؟",
+      a8: "نعم، أعمال الاستدراك جزء من خدماتنا المعتادة. نبدأ بتقييم مكتوب، ثم عرض سعر ثابت حسب عدد الأشهر المطلوب استدراكها — تعرف السعر الكلي قبل أن نبدأ. تفاصيل أسعار الاستدراك في صفحة الأسعار.",
+      q9: "ما هي البرامج التي تستخدمونها؟",
+      a9: "برنامج Sage 50 لمسك الدفاتر، وExcel للمتابعات والتقارير المخصصة، وProFile لإعداد إقرارات ضريبة الدخل. تبقى بياناتك مستضافة في كندا وتحتفظ دائماً بالوصول إلى أرقامك."
     },
     cookies: {
       title: "🍪 موافقة الكوكيز",

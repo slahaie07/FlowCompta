@@ -51,7 +51,24 @@ export function Vault({ isLoading: dashboardLoading }: { isLoading: boolean }) {
   const deliverables = documents.filter(d => d.source === 'admin');
   const clientFiles = documents.filter(d => d.source === 'client');
 
-  if (dashboardLoading || docsLoading) return <div className="p-20 text-center animate-pulse text-gold uppercase tracking-[0.3em] font-bold">Initialisation sécurisée...</div>;
+  if (dashboardLoading || docsLoading) {
+    return (
+      <div className="space-y-8 pb-20 md:pb-10" role="status" aria-label="Chargement du coffre-fort">
+        <div className="space-y-4">
+          <div className="h-12 w-72 max-w-full rounded-2xl skeleton-pulse" />
+          <div className="h-5 w-48 max-w-full rounded-full skeleton-pulse" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-40 rounded-3xl skeleton-pulse" />
+          ))}
+        </div>
+        <p className="text-center animate-pulse text-gold uppercase tracking-[0.3em] font-bold text-xs">
+          Initialisation sécurisée...
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-12 pb-20 md:pb-10">
