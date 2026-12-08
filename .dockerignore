@@ -1,0 +1,9 @@
+# Ne jamais copier ces fichiers dans une image Docker : un .env local
+# présent au moment du build y ferait entrer des clés et mots de passe.
+.env
+.env.*
+!.env.example
+node_modules
+dist
+.git
+*.log

@@ -83,12 +83,18 @@ const supabaseClientKey =
 
 const supabase = createClient(supabaseUrl, supabaseClientKey);
 
+function timingSafeEqualStr(a: string, b: string): boolean {
+  const ba = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
 function isInternalAgentRequest(req: express.Request): boolean {
   if (!ADMIN_SECRET) return false;
   const headerSecret = req.headers['x-comptaflow-internal'];
-  if (headerSecret && String(headerSecret) === ADMIN_SECRET) return true;
+  if (headerSecret && timingSafeEqualStr(String(headerSecret), ADMIN_SECRET)) return true;
   const bearer = req.headers.authorization?.split(' ')[1];
-  if (bearer && bearer === ADMIN_SECRET) return true;
+  if (bearer && timingSafeEqualStr(bearer, ADMIN_SECRET)) return true;
   return false;
 }
 
@@ -196,6 +202,11 @@ const getDb = () => { try { return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
 const saveDb = (data: any) => { try { fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2)); } catch { /* Read-only Vercel Fallback */ } };
 
 const app = express();
+
+// Vercel termine le TLS et transmet X-Forwarded-For : sans « trust proxy »,
+// req.ip vaut l'IP du proxy Vercel pour tout le monde et le rate limiter
+// partage un seul seau global par route (20 req/min pour tous les visiteurs).
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const ALLOWED_ORIGINS = [/^https:\/\/(?:[\w-]+\.)*compta-flow\.net$/, /^https:\/\/[\w-]+\.vercel\.app$/];
 app.use(cors({
@@ -225,7 +236,15 @@ const rateLimiter = (limit: number, windowMs: number) => {
     const ip = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
     const key = `${ip.toString()}:${req.path}`;
     const now = Date.now();
-    
+
+    // Purge bornée : le store en mémoire ne doit pas grossir sans fin
+    // (une entrée par IP et par route, jamais nettoyée avant ce correctif).
+    if (Object.keys(rateLimitStore).length > 2000) {
+      for (const k of Object.keys(rateLimitStore)) {
+        if (rateLimitStore[k].resetTime < now) delete rateLimitStore[k];
+      }
+    }
+
     if (!rateLimitStore[key] || rateLimitStore[key].resetTime < now) {
       rateLimitStore[key] = {
         count: 1,

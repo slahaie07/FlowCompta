@@ -31,7 +31,6 @@ export function usePwaInstall() {
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setInstallPrompt(null);
-      console.log('ComptaFlow PWA was successfully installed.');
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);

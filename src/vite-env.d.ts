@@ -5,7 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY: string
   readonly VITE_N8N_INVOICE_WEBHOOK_URL: string
   readonly VITE_N8N_SUBSCRIPTION_WEBHOOK_URL: string
-  readonly VITE_STRIPE_PUBLIC_KEY: string
 }
 
 interface ImportMeta {
